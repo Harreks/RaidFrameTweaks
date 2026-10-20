@@ -7,6 +7,7 @@ Advanced Raid Frames works with default and addon frames to improve functionalit
 ## Functionality
 
 - Custom Healer Buff Tracking: Pick between icons, colored squares, progress bars, borders or health-bar recoloring to track your buffs in the specific ways you want to. Works on the most popular raid-frame addons as well as the default ones and can track more buffs than any other.
+- Custom Spell IDs: Track helpful auras by spell ID when they are not listed in a specialization's built-in spell menu.
 - Export and Import: Share your indicator set up or import ones already made from someone else.
 - Default Frame Visuals: Edit the texture, change or remove the aura icons, handle the transparency, and more options to customize the default frames.
 - Spotlight: Move the frames of selected units into a separate group with custom positioning.

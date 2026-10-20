@@ -77,17 +77,19 @@ function Ui.GetDesignerFrame()
         specDropdown:SetupMenu(function(_, root)
             root:CreateTitle('Pick Specialization')
             for spec, data in pairs(Data.specInfo) do
-                root:CreateRadio(
-                    data.display,
-                    function() return Options.editingSpec == spec end,
-                    function()
-                        local color = C_ClassColor.GetClassColor(Data.specInfo[spec].class)
-                        exampleFrame.bg:SetVertexColor(color.r, color.g, color.b)
-                        Options.editingSpec = spec
-                        designer.RefreshScrollBox()
-                        designer.RefreshPreview()
-                    end
-                )
+                if data[Data.gameVersion] then
+                    root:CreateRadio(
+                        data.display,
+                        function() return Options.editingSpec == spec end,
+                        function()
+                            local color = C_ClassColor.GetClassColor(Data.specInfo[spec].class)
+                            exampleFrame.bg:SetVertexColor(color.r, color.g, color.b)
+                            Options.editingSpec = spec
+                            designer.RefreshScrollBox()
+                            designer.RefreshPreview()
+                        end
+                    )
+                end
             end
         end)
         specSelector.Dropdown = specDropdown
@@ -242,7 +244,7 @@ function Ui.GetDesignerFrame()
                         end
                         btn.SetIcon = function(self, tex)
                             if not tex then return end
-                            local textureId = previewData.Spell and Data.textures[previewData.Spell]
+                            local textureId = previewData.Spell and Util.GetIndicatorSpellTexture(previewData)
                             if textureId then
                                 tex:SetTexture(textureId)
                             elseif previewData.Type == 'square' and previewData.Color then

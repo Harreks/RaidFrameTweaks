@@ -10,8 +10,30 @@ local Options = HARFDB.options
 function Util.GetFirstSpellForSpec(spec)
     if spec and Data.specInfo[spec] and Data.specInfo[spec].auras then
         for _, spellData in pairs(Data.specInfo[spec].auras) do
-            return spellData.name
+            if spellData[Data.gameVersion] then
+                return spellData.name
+            end
         end
+    end
+end
+
+function Util.GetValidSpellId(value)
+    if type(value) ~= 'number' and type(value) ~= 'string' then
+        return nil
+    end
+    local spellId = tonumber(value)
+    if spellId and spellId > 0 and spellId % 1 == 0 then
+        return spellId
+    end
+end
+
+function Util.GetIndicatorSpellTexture(indicatorData)
+    local spellId = indicatorData.Spell
+    if indicatorData.Spell == 'custom' then
+        spellId = Util.GetValidSpellId(indicatorData.spellId)
+    end
+    if spellId then
+        return C_Spell.GetSpellTexture(spellId)
     end
 end
 
@@ -43,16 +65,20 @@ function Util.NormalizeSavedIndicators()
                         end
 
                         for key, _ in pairs(indicatorData) do
-                            if key ~= 'Type' and key ~= 'Spell' and not defaultKeys[key] then
+                            if key ~= 'Type' and key ~= 'Spell' and key ~= 'spellId' and not defaultKeys[key] then
                                 indicatorData[key] = nil
                             end
                         end
                     end
 
+                    if indicatorData.Spell == 'custom' then
+                        indicatorData.spellId = Util.GetValidSpellId(indicatorData.spellId)
+                    else
+                        indicatorData.spellId = nil
+                    end
+
                     if not indicatorData.Spell then
                         indicatorData.Spell = Util.GetFirstSpellForSpec(spec)
-                            or Util.GetFirstSpellForSpec(Options.editingSpec)
-                            or Util.GetFirstSpellForSpec(Data.playerSpec)
                     end
                 end
             end
@@ -157,9 +183,6 @@ function Util.GetDefaultSettingsForIndicator(indicatorType)
     end
 
     data.Spell = Util.GetFirstSpellForSpec(Options.editingSpec or Data.playerSpec)
-        or Util.GetFirstSpellForSpec(Options.editingSpec)
-        or Util.GetFirstSpellForSpec(Data.playerSpec)
-
     return data
 end
 
@@ -225,6 +248,8 @@ function Util.DisplayEncodingPopup(type, content)
                 button2 = CLOSE,
                 OnAccept = function(_, data)
                     SavedIndicators[data.spec] = data.indicators
+                    Util.NormalizeSavedIndicators()
+                    Util.MapOutUnits()
                     local designer = Ui.GetDesignerFrame()
                     designer.RefreshScrollBox()
                     designer.RefreshPreview()

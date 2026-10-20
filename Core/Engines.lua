@@ -26,20 +26,24 @@ function Core.RegisterEngine(unitFrame, unitId)
         local specIndicators = SavedIndicators[Data.playerSpec]
         if specIndicators then
             for i, indicator in ipairs(specIndicators) do
-                local spellId
-                for id, data in pairs(Data.specInfo[Data.playerSpec].auras) do
-                    if data.name == indicator.Spell then
-                        spellId = id
-                        break
+                local spellIds = {}
+                if indicator.Spell == 'custom' then
+                    local spellId = Util.GetValidSpellId(indicator.spellId)
+                    if spellId then
+                        spellIds[spellId] = true
+                    end
+                else
+                    for id, data in pairs(Data.specInfo[Data.playerSpec].auras) do
+                        if data.name == indicator.Spell then
+                            spellIds[id] = true
+                        end
                     end
                 end
-                
-                if spellId then
+
+                if next(spellIds) then
                     container:AddAuraSlot("slot_" .. i, "PLAYER|HELPFUL", {
                         candidateFilters = {
-                            includeSpellIDs = {
-                                [spellId] = true
-                            }
+                            includeSpellIDs = spellIds
                         },
                         initializeFrame = function(btn)
                             Ui.SetupIndicatorFrame(btn, indicator, healthTexture)

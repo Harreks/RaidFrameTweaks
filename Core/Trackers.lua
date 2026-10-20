@@ -8,27 +8,11 @@ local SavedIndicators = HARFDB.savedIndicators
 local Options = HARFDB.options
 
 function Core.InstallTrackers()
-    --The aura trackers are per-unit, this is the most efficient way because the events only ever fire for valid units
-    --So even if we install trackers for raid40, they would simply never activate on a 5man party
-    --We also completely avoid all events that are not from group members this way
+    --Per-unit absorb trackers for the overshields
     for unit, elements in pairs(Data.unitList) do
         if not elements.tracker then
             local tracker = CreateFrame('Frame')
-            tracker.unit = unit
-            tracker.lastUpdate = 0
-            tracker.active = false
-            --The visible check is a function that runs on active trackers if there has not been any events in the last second
-            --If there hasn't it confirms that the unit is still valid and if it isn't it sends an update to hide all indicators
-            tracker.VisibleCheck = function(self)
-                if self.active and (GetTime() - self.lastUpdate) > 1 then
-                    if not UnitIsVisible(self.unit) or not UnitIsConnected(self.unit) then
-                        self.active = false
-                        self:SetScript('OnUpdate', nil)
-                        Util.ResetUnitAuraData(self.unit)
-                    end
-                end
-            end
-            tracker:SetScript('OnEvent', function(self, event, unitId)
+            tracker:SetScript('OnEvent', function(_, event, unitId)
                 if event == 'UNIT_ABSORB_AMOUNT_CHANGED' then
                     Util.UpdateOvershields(unitId)
                 end
@@ -38,26 +22,6 @@ function Core.InstallTrackers()
             end
             elements.tracker = tracker
         end
-    end
-
-    --Cast tracker is to assist in identifying some auras that are still secret
-    if not Core.CastTracker then
-        local castTracker = CreateFrame('Frame')
-        castTracker:RegisterUnitEvent('UNIT_SPELLCAST_SUCCEEDED', 'player')
-        castTracker:SetScript('OnEvent', function(_, event, _, _, spellId)
-            local state = Data.state
-            if Data.playerSpec then
-                local specInfo = Data.specInfo[Data.playerSpec]
-                local timestamp = GetTime()
-
-                if event == 'UNIT_SPELLCAST_SUCCEEDED' then
-                    if specInfo.casts[spellId] then
-                        state.casts[spellId] = timestamp
-                    end
-                end
-            end
-        end)
-        Core.CastTracker = castTracker
     end
 
     --Enemy cast tracking for targeted spells
@@ -221,11 +185,6 @@ function Core.InstallTrackers()
                 end)
             elseif event == 'PLAYER_LOGIN' or event == 'GROUP_ROSTER_UPDATE' then
                 Util.ScheduleLaterUpdate(true)
-            elseif event == 'PLAYER_ENTERING_WORLD' then
-                local activeAuraData = Data.state.auras
-                for unit, _ in pairs(activeAuraData) do
-                    Util.ResetUnitAuraData(unit)
-                end
             elseif event == 'ACTIVE_PLAYER_SPECIALIZATION_CHANGED' or event == 'ACTIVE_TALENT_GROUP_CHANGED' then
                 Util.HandlePlayerSpecializationChanged()
             elseif event == 'PLAYER_REGEN_ENABLED' then

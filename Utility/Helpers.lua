@@ -185,8 +185,14 @@ end
 function Util.UpdatePlayerSpec()
     local class = UnitClassBase('player')
     local spec = C_SpecializationInfo.GetSpecialization()
-    if Data.specMap[class .. '_' .. spec] then
-        Data.playerSpec = Data.specMap[class .. '_' .. spec]
+    local playerSpecData = ''
+    if Data.gameVersion == 'Retail' then
+        playerSpecData = class .. '_' .. spec
+    elseif Data.gameVersion == 'Forever' then
+        playerSpecData = class
+    end
+    if Data.specMap[playerSpecData] then
+        Data.playerSpec = Data.specMap[playerSpecData]
     else
         Data.playerSpec = nil
     end
@@ -213,8 +219,19 @@ function Util.DecodeIndicators(string)
         local success, jsonData = pcall(C_EncodingUtil.DecompressString, compressedJson, Enum.CompressionMethod.Gzip)
         if success then
             local importedData = C_EncodingUtil.DeserializeJSON(jsonData)
-            if importedData and importedData.spec and importedData.indicators then
+            if importedData and Data.specInfo[importedData.spec] and type(importedData.indicators) == 'table' then
+                for _, indicatorData in ipairs(importedData.indicators) do
+                    if type(indicatorData) == 'table'
+                        and indicatorData.Spell == 'custom'
+                        and indicatorData.spellId ~= nil
+                        and not Util.GetValidSpellId(indicatorData.spellId) then
+                        print('|cnNORMAL_FONT_COLOR:AdvancedRaidFrames:|r Invalid custom spell ID in imported indicators.')
+                        return
+                    end
+                end
                 Util.DisplayEncodingPopup('confirm', importedData)
+            elseif importedData then
+                print('|cnNORMAL_FONT_COLOR:AdvancedRaidFrames:|r Invalid imported indicator data.')
             end
         else
             print('|cnNORMAL_FONT_COLOR:AdvancedRaidFrames:|r Error importing indicators.')

@@ -15,205 +15,156 @@ Data.specInfo = {
         display = 'Preservation Evoker',
         class = 'EVOKER',
         auras = {
-            [364343] = { name = 'Echo', signature = '1:1:0:0' },
-            [366155] = { name = 'Reversion', signature = '1:1:0:1' },
-            [367364] = { name = 'EchoReversion', signature = '0:1:0:1' },
-            [355941] = { name = 'DreamBreath', signature = '0:1:0:0' },
-            [376788] = { name = 'EchoDreamBreath', signature = '0:1:0:0' },
-            [357170] = { name = 'TimeDilation', signature = '1:1:1:0', secret = true },
-            [363534] = { name = 'Rewind', signature = '1:1:0:0', secret = true },
-            [363502] = { name = 'DreamFlight', signature = '0:1:0:0' },
-            [373267] = { name = 'Lifebind', signature = '0:1:0:0' },
-            [409895] = { name = 'VerdantEmbrace', signature = '0:1:0:0', secret = true },
+            [364343] = { name = 'Echo', Retail = true },
+            [366155] = { name = 'Reversion', Retail = true },
+            [367364] = { name = 'EchoReversion', Retail = true },
+            [355941] = { name = 'DreamBreath', Retail = true },
+            [376788] = { name = 'EchoDreamBreath', Retail = true },
+            [357170] = { name = 'TimeDilation', Retail = true },
+            [363534] = { name = 'Rewind', Retail = true },
+            [363502] = { name = 'DreamFlight', Retail = true },
+            [373267] = { name = 'Lifebind', Retail = true },
+            [409895] = { name = 'VerdantEmbrace', Retail = true },
         },
-        casts = {
-            [364343] = { 'Echo' },
-            [366155] = { 'Reversion' },
-            [357170] = { 'TimeDilation' },
-            [363534] = { 'Rewind' },
-            [360995] = { 'Lifebind', 'VerdantEmbrace' }
-        },
-        empowers = {
-            [355936] = 'DreamBreath',
-            [382614] = 'DreamBreath',
-            [357208] = 'FireBreath',
-            [382266] = 'FireBreath'
-        },
-        tts = 370553
+        Retail = true,
+        Forever = false
     },
     AugmentationEvoker = {
         display = 'Augmentation Evoker',
         class = 'EVOKER',
         auras = {
-            [410089] = { name = 'Prescience', signature = '0:1:0:0' },
-            [413984] = { name = 'ShiftingSands', signature = '0:1:0:0' },
-            [360827] = { name = 'BlisteringScales', signature = '1:1:0:0' },
-            [410263] = { name = 'InfernosBlessing', signature = '0:1:0:0' },
-            [410686] = { name = 'SymbioticBloom', signature = '0:1:0:0' },
-            [395152] = { name = 'EbonMight', signature = '1:1:0:0' },
-            [395296] = { name = 'EbonMight', signature = '0:1:0:0', hide = true},
-            [361022] = { name = 'SensePower', signature = '0:1:0:0', secret = true },
+            [410089] = { name = 'Prescience', Retail = true },
+            [413984] = { name = 'ShiftingSands', Retail = true },
+            [360827] = { name = 'BlisteringScales', Retail = true },
+            [410263] = { name = 'InfernosBlessing', Retail = true },
+            [410686] = { name = 'SymbioticBloom', Retail = true },
+            [395152] = { name = 'EbonMight', Retail = true },
+            [395296] = { name = 'EbonMight', Retail = true, hide = true},
+            [361022] = { name = 'SensePower', Retail = true },
         },
-        casts = {
-            [409311] = { 'Prescience' },
-            Upheaval = { 'ShiftingSands' },
-            Firebreath = { 'ShiftingSands', 'InfernosBlessing' },
-            [395152] = { 'EbonMight' }
-        },
-        empowers = {
-            [396286] = 'Upheaval',
-            [408092] = 'Upheaval',
-            [357208] = 'Firebreath',
-            [382266] = 'Firebreath'
-        },
-        spec = 0,
+        Retail = true,
+        Forever = false
     },
     RestorationDruid = {
         display = 'Restoration Druid',
         class = 'DRUID',
         auras = {
-            [33763] = { name = 'Lifebloom', signature = '1:1:0:1' },
-            [774] = { name = 'Rejuvenation', signature = '1:1:0:1' },
-            [8936] = { name = 'Regrowth', signature = '1:1:0:1' },
-            [155777] = { name = 'Germination', signature = '0:1:0:1' },
-            [48438] = { name = 'WildGrowth', signature = '1:1:0:1' },
-            [102342] = { name = 'IronBark', signature = '1:1:1:0', secret = true },
+            [33763] = { name = 'Lifebloom', Retail = true },
+            [774] = { name = 'Rejuvenation', Retail = true, Forever = true },
+            [8936] = { name = 'Regrowth', Retail = true, Forever = true },
+            [155777] = { name = 'Germination', Retail = true },
+            [48438] = { name = 'WildGrowth', Retail = true },
+            [408120] = { name = 'WildGrowth', Forever = true },
+            [102342] = { name = 'IronBark', Retail = true },
         },
-        casts = {
-            [774] = { 'Rejuvenation', 'Germination' },
-            [8936] = { 'Regrowth' },
-            [33763] = { 'Lifebloom' },
-            [48438] = { 'WildGrowth' },
-            [102342] = { 'IronBark' },
-        },
-        convoke = 391528
+        Retail = true,
+        Forever = true
     },
     DisciplinePriest = {
         display = 'Discipline Priest',
         class = 'PRIEST',
         auras = {
-            [17] = { name = 'PowerWordShield', signature = '1:1:0:1' },
-            [194384] = { name = 'Atonement', signature = '0:1:0:0' },
-            [33206] = { name = 'PainSuppression', signature = '1:1:1:0', secret = true },
-            [1253593] = { name = 'VoidShield', signature = '' },
-            [41635] = { name = 'PrayerOfMending', signature = '0:1:0:1' },
-            [10060] = { name = 'PowerInfusion', signature = '1:0:0:1', secret = true },
-            [21562] = { name = 'PowerWordFortitude', signature = '1:0:0:1', hide = true}
+            [17] = { name = 'PowerWordShield', Retail = true },
+            [194384] = { name = 'Atonement', Retail = true },
+            [33206] = { name = 'PainSuppression', Retail = true },
+            [1253593] = { name = 'VoidShield', Retail = true },
+            [41635] = { name = 'PrayerOfMending', Retail = true },
+            [10060] = { name = 'PowerInfusion', Retail = true },
+            [21562] = { name = 'PowerWordFortitude', Retail = true }
         },
-        casts = {
-            [17] = { 'Atonement', 'PowerWordShield', 'PrayerOfMending' }, --PW: Shield
-            [47540] = { 'Atonement' }, --Penance
-            [200829] = { 'Atonement' }, --Plea
-            [194509] = { 'Atonement' }, --Radiance
-            [2061] = { 'Atonement' }, --Flash Heal
-            [1252215] = { 'Atonement' }, --Shadow Mend
-            [33206] = { 'PainSuppression' },
-            [1253593] = { 'Atonement', 'VoidShield' },
-            [10060] = { 'PowerInfusion' }
-        },
-        pi = 10060
+        Retail = true,
+        Forever = false
     },
     HolyPriest = {
         display = 'Holy Priest',
         class = 'PRIEST',
         auras = {
-            [139] = { name = 'Renew', signature = '0:1:0:1' },
-            [77489] = { name = 'EchoOfLight', signature = '0:1:0:0' },
-            [47788] = { name = 'GuardianSpirit', signature = '1:1:1:0', secret = true },
-            [41635] = { name = 'PrayerOfMending', signature = '0:1:0:1' },
-            [10060] = { name = 'PowerInfusion', signature = '1:0:0:1', secret = true },
-            [21562] = { name = 'PowerWordFortitude', signature = '1:0:0:1', hide = true}
+            [139] = { name = 'Renew', Retail = true },
+            [77489] = { name = 'EchoOfLight', Retail = true },
+            [47788] = { name = 'GuardianSpirit', Retail = true },
+            [41635] = { name = 'PrayerOfMending', Retail = true },
+            [10060] = { name = 'PowerInfusion', Retail = true },
+            [21562] = { name = 'PowerWordFortitude', Retail = true }
         },
-        casts = {
-            [2061] = { 'Renew' }, --Flash Heal
-            [34861] = { 'Renew', 'EchoOfLight' }, --Sanctify
-            [2050] = { 'Renew', 'EchoOfLight' }, --Serenity
-            [120517] = { 'EchoOfLight' }, --Halo
-            [132157] = { 'EchoOfLight' }, --Holy Nova
-            [596] = { 'EchoOfLight' }, --Prayer of Healing
-            [47788] = { 'GuardianSpirit' },
-            [33076] = { 'PrayerOfMending', 'EchoOfLight' }, --PoM cast
-            [64843] = { 'PrayerOfMending', 'EchoOfLight' }, --Hymn
-            [10060] = { 'PowerInfusion' }
+        Retail = true,
+        Forever = false
+    },
+    Priest = {
+        display = 'Healer Priest',
+        class = 'PRIEST',
+        auras = {
+            [139] = { name = 'Renew', Forever = true }
         },
+        Retail = false,
+        Forever = true
     },
     MistweaverMonk = {
         display = 'Mistweaver Monk',
         class = 'MONK',
         auras = {
-            [119611] = { name = 'RenewingMist', signature = '0:1:0:1' },
-            [124682] = { name = 'EnvelopingMist', signature = '1:1:0:1' },
-            [115175] = { name = 'SoothingMist', signature = '1:1:0:0' },
-            [116849] = { name = 'LifeCocoon', signature = '1:1:1:0', secret = true },
-            [450769] = { name = 'AspectOfHarmony', signature = '0:1:0:0' },
-            [443113] = { name = 'StrengthOfTheBlackOx', signature = '0:1:0:1', secret = true }, --TODO fix this match
-            [406139] = { name = 'ChiCocoon', signature = '0:1:0:1', secret = true }
+            [119611] = { name = 'RenewingMist', Retail = true },
+            [124682] = { name = 'EnvelopingMist', Retail = true },
+            [115175] = { name = 'SoothingMist', Retail = true },
+            [116849] = { name = 'LifeCocoon', Retail = true },
+            [450769] = { name = 'AspectOfHarmony', Retail = true },
+            [443113] = { name = 'StrengthOfTheBlackOx', Retail = true },
+            [406139] = { name = 'ChiCocoon', Retail = true }
         },
-        casts = {
-            [124682] = { 'EnvelopingMist', 'RenewingMist' },
-            [115151] = { 'RenewingMist' },
-            [107428] = { 'RenewingMist' },
-            [115175] = { 'SoothingMist' },
-            [116670] = { 'AspectOfHarmony' },
-            [399491] = { 'AspectOfHarmony' }
-        },
-        spec = 0,
+        Retail = true,
+        Forever = false
     },
     RestorationShaman = {
         display = 'Restoration Shaman',
         class = 'SHAMAN',
         auras = {
-            [61295] = { name = 'Riptide', signature = '1:1:0:1' },
-            [974] = { name = 'EarthShield', signature = '1:1:0:1' },
-            [383648] = { name = 'EarthShield', signature = '1:1:0:1', hide = true },
-            [382024] = { name = 'EarthlivingWeapon', signature = '0:0:0:0' }
+            [61295] = { name = 'Riptide', Retail = true },
+            [974] = { name = 'EarthShield', Retail = true },
+            [383648] = { name = 'EarthShield', Retail = true, hide = true },
+            [382024] = { name = 'EarthlivingWeapon', Retail = true }
         },
-        casts = {
-            [61295] = { 'Riptide' },
-            [974] = { 'EarthShield' }
-        },
-        spec = 0,
+        Retail = true,
+        Forever = true
     },
     HolyPaladin = {
         display = 'Holy Paladin',
         class = 'PALADIN',
         auras = {
-            [156910] = { name = 'BeaconOfFaith', signature = '1:1:0:0' },
-            [156322] = { name = 'EternalFlame', signature = '1:1:0:1' },
-            [53563] = { name = 'BeaconOfLight', signature = '1:1:0:0' },
-            [1022] = { name = 'BlessingOfProtection', signature = '1:1:1:1', secret = true },
-            --[432496] = { name = 'HolyBulwark', signature = '0:1:0:0', secret = true },
-            --[432502] = { name = 'SacredWeapon', signature = '0:1:0:0', secret = true },
-            [432502] = { name = 'HolyArmaments', signature = '0:1:0:0', secret = true }, --Both armaments look the same, we combine them to make my life easier
-            [6940] = { name = 'BlessingOfSacrifice', signature = '1:1:1:0', secret = true },
-            [1044] = { name = 'BlessingOfFreedom', signature = '1:0:0:1', secret = true },
-            [200025] = { name = 'BeaconOfVirtue', signature = '1:0:0:0', secret = true },
-            [1244893] = { name = 'BeaconOfTheSavior', signature = '' },
-            [431381] = { name = 'Dawnlight', signature = '0:1:0:0', secret = true }
+            [156910] = { name = 'BeaconOfFaith', Retail = true },
+            [156322] = { name = 'EternalFlame', Retail = true },
+            [53563] = { name = 'BeaconOfLight', Retail = true },
+            [1022] = { name = 'BlessingOfProtection', Retail = true, Forever = true },
+            [432496] = { name = 'HolyBulwark', Retail = true },
+            [432502] = { name = 'SacredWeapon', Retail = true },
+            [6940] = { name = 'BlessingOfSacrifice', Retail = true, Forever = true },
+            [1044] = { name = 'BlessingOfFreedom', Retail = true, Forever = true },
+            [200025] = { name = 'BeaconOfVirtue', Retail = true },
+            [1244893] = { name = 'BeaconOfTheSavior', Retail = true },
+            [431381] = { name = 'Dawnlight', Retail = true },
+            [19834] = { name = 'BlessingOfMight', Forever = true },
+            [19742] = { name = 'BlessingOfWisdom', Forever = true }
         },
-        casts = {
-            [156910] = { 'BeaconOfFaith' },
-            [156322] = { 'EternalFlame' },
-            [53563] = { 'BeaconOfLight' },
-            [1022] = { 'BlessingOfProtection' },
-            [432472] = { 'HolyBulwark', 'SacredWeapon' },
-            [6940] = { 'BlessingOfSacrifice' },
-            [200025] = { 'BeaconOfVirtue' }
-        },
-        virtue = 200025,
-        armaments = 432472,
-        icons = { bulwark = 5927636, weapon = 5927637 }
+        Retail = true,
+        Forever = true
     },
 }
 
 --Each spec has a specific id, combined with the class token we can know what spec we're using without worrying about language
-Data.specMap = {
-    DRUID_4 = 'RestorationDruid',
-    SHAMAN_3 = 'RestorationShaman',
-    PRIEST_1 = 'DisciplinePriest',
-    PRIEST_2 = 'HolyPriest',
-    PALADIN_1 = 'HolyPaladin',
-    EVOKER_2 = 'PreservationEvoker',
-    EVOKER_3 = 'AugmentationEvoker',
-    MONK_2 = 'MistweaverMonk'
-}
+if Data.gameVersion == 'Retail' then
+    Data.specMap = {
+        DRUID_4 = 'RestorationDruid',
+        SHAMAN_3 = 'RestorationShaman',
+        PRIEST_1 = 'DisciplinePriest',
+        PRIEST_2 = 'HolyPriest',
+        PALADIN_1 = 'HolyPaladin',
+        EVOKER_2 = 'PreservationEvoker',
+        EVOKER_3 = 'AugmentationEvoker',
+        MONK_2 = 'MistweaverMonk'
+    }
+elseif Data.gameVersion == 'Forever' then
+    Data.specMap = {
+        DRUID = 'RestorationDruid',
+        SHAMAN = 'RestorationShaman',
+        PRIEST = 'HealerPriest',
+        PALADIN = 'HolyPaladin'
+    }
+end

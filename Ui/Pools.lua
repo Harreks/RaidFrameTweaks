@@ -38,20 +38,24 @@ Ui.ContainerFramePool = CreateFramePool('Frame', nil, 'InsetFrameTemplate3',
         frame.type = nil
         frame.SetupText = function(self, index)
             self.index = index
-            local spell
             local dataTable = SavedIndicators[self.savedSetting.spec][self.savedSetting.index]
-            if dataTable and dataTable.Spell then
-                spell = dataTable.Spell
-            end
+            local spell = dataTable and dataTable.Spell
             if self.type then
                 local text = index .. '. ' .. Data.indicatorTypes[self.type].display
                 if spell then
                     text = text .. ' - '
-                    local texture = Data.textures[spell]
+                    local texture = Util.GetIndicatorSpellTexture(dataTable)
                     if texture then
                         text = text .. '|T' .. texture .. ':16|t '
                     end
-                    text = text .. spell
+                    if spell == 'custom' then
+                        text = text .. 'Custom ID'
+                        if dataTable.spellId then
+                            text = text .. ': ' .. dataTable.spellId
+                        end
+                    else
+                        text = text .. spell
+                    end
                 end
                 self.text:SetText(text)
             end
@@ -160,7 +164,7 @@ Ui.ContainerFramePool = CreateFramePool('Frame', nil, 'InsetFrameTemplate3',
         end
 
         --We update the saved data on the container when the children change
-        frame.UpdateOptionsData = function(self)
+        frame.UpdateOptionsData = function(self, reanchor)
             if self.isLoading then return end
             local savedSetting = self.savedSetting
             if savedSetting.spec and savedSetting.index and SavedIndicators[savedSetting.spec][savedSetting.index] then
@@ -182,7 +186,22 @@ Ui.ContainerFramePool = CreateFramePool('Frame', nil, 'InsetFrameTemplate3',
                     local settingKey = control.indicatorSetting
                     if settingKey then
                         dataTable[settingKey] = control:GetValue()
+                        if control.type == 'SpellSelector' then
+                            if dataTable.Spell == 'custom' then
+                                local spellId = control:GetSpellId()
+                                if spellId then
+                                    dataTable.spellId = spellId
+                                else
+                                    dataTable.spellId = nil
+                                end
+                            else
+                                dataTable.spellId = nil
+                            end
+                        end
                     end
+                end
+                if reanchor then
+                    self:AnchorElements()
                 end
                 if self.index then
                     self:SetupText(self.index)
@@ -305,43 +324,120 @@ Ui.ColorPickerFramePool = CreateFramePool('Button', nil, 'ColorSwatchTemplate',
 )
 
 --Spell selector pool
-Ui.SpellSelectorFramePool = CreateFramePool('DropdownButton', nil, "WowStyle1DropdownTemplate",
+Ui.SpellSelectorFramePool = CreateFramePool('Frame', nil, nil,
     function(_, frame)
+        frame.editBox:ClearFocus()
         frame.spec = nil
         frame.selectedOption = nil
         frame.indicatorSetting = nil
         frame.section = nil
+        frame:SetCustomIdVisible(false)
+        frame.editBox:SetText('')
         frame:Hide()
         frame:ClearAllPoints()
         frame:SetParent()
-        frame:CloseMenu()
+        frame.dropdown:CloseMenu()
     end, false,
     function(frame)
         frame.type = 'SpellSelector'
-        frame:SetWidth(150)
+        frame:SetSize(150, 25)
         frame.spec = nil
         frame.selectedOption = nil
-        frame:SetupMenu(function(owner, root)
+        frame.dropdown = CreateFrame('DropdownButton', nil, frame, "WowStyle1DropdownTemplate")
+        frame.dropdown:SetPoint('LEFT')
+        frame.dropdown:SetSize(150, 25)
+        frame.editBox = CreateFrame('EditBox', nil, frame, 'InputBoxTemplate')
+        frame.editBox:SetPoint('LEFT', frame.dropdown, 'RIGHT', 8, 0)
+        frame.editBox:SetSize(100, 24)
+        frame.editBox:SetAutoFocus(false)
+        frame.editBox:SetNumeric(true)
+        frame.editBox:SetMaxLetters(10)
+        frame.editBox:SetJustifyH('CENTER')
+        frame.editBox:Hide()
+        frame.editBox.label = frame.editBox:CreateFontString(nil, 'OVERLAY', 'GameFontDisableSmall')
+        frame.editBox.label:SetPoint('CENTER')
+        frame.editBox.label:SetText('Spell ID')
+        frame.editBox.label:Hide()
+        frame.editBox:SetScript('OnTextChanged', function(self)
+            self.label:SetShown(self:GetText() == '' and not self:HasFocus())
+        end)
+        frame.editBox:SetScript('OnEditFocusGained', function(self)
+            self.label:Hide()
+        end)
+        frame.editBox:SetScript('OnEnterPressed', function(self)
+            self:ClearFocus()
+        end)
+        frame.editBox:SetScript('OnEscapePressed', function(self)
+            local options = self:GetParent():GetParent()
+            local spec = options.savedSetting.spec
+            local index = options.savedSetting.index
+            local saved = spec and index and SavedIndicators[spec] and SavedIndicators[spec][index]
+            self:SetText(saved and saved.spellId or '')
+            self:ClearFocus()
+        end)
+        frame.editBox:SetScript('OnEditFocusLost', function(self)
+            local options = self:GetParent():GetParent()
+            self.label:SetShown(self:GetText() == '')
+            if options and options.UpdateOptionsData then
+                options:UpdateOptionsData()
+            end
+        end)
+        frame.dropdown:SetupMenu(function(owner, root)
             root:CreateTitle('Pick Aura To Track')
             if frame.spec then
                 for _, spellData in pairs(Data.specInfo[frame.spec].auras) do
-                    if not frame.selectedOption then frame.selectedOption = spellData.name end
-                    if not spellData.hide then
+                    if not frame.selectedOption and spellData[Data.gameVersion] then frame.selectedOption = spellData.name end
+                    if not spellData.hide and spellData[Data.gameVersion] then
                         root:CreateRadio(
                             spellData.name,
                             function() return frame.selectedOption and frame.selectedOption == spellData.name end,
                             function()
-                                frame.selectedOption = spellData.name
+                                local reanchor = frame:SetSelectedOption(spellData.name)
                                 local parent = frame:GetParent()
                                 if parent then
-                                    parent:UpdateOptionsData()
+                                    parent:UpdateOptionsData(reanchor)
                                 end
                             end
                         )
                     end
                 end
             end
+            root:CreateRadio(
+                'Custom ID',
+                function() return frame.selectedOption == 'custom' end,
+                function()
+                    local reanchor = frame:SetSelectedOption('custom')
+                    local parent = frame:GetParent()
+                    if parent then
+                        parent:UpdateOptionsData(reanchor)
+                    end
+                end
+            )
         end)
+        frame.SetCustomIdVisible = function(self, visible)
+            self.editBox:SetShown(visible)
+            self:SetWidth(visible and 265 or 150)
+            self.editBox.label:SetShown(visible and self.editBox:GetText() == '' and not self.editBox:HasFocus())
+        end
+        frame.SetSelectedOption = function(self, option)
+            local wasCustom = self.selectedOption == 'custom'
+            self.selectedOption = option
+            if option ~= 'custom' then
+                self.editBox:SetText('')
+            end
+            local isCustom = option == 'custom'
+            self:SetCustomIdVisible(isCustom)
+            return wasCustom ~= isCustom
+        end
+        frame.SetSpellId = function(self, spellId)
+            self.editBox:SetText(spellId and tostring(spellId) or '')
+        end
+        frame.GetSpellId = function(self)
+            return Util.GetValidSpellId(self.editBox:GetText())
+        end
+        frame.GenerateMenu = function(self)
+            self.dropdown:GenerateMenu()
+        end
         frame.GetValue = function(self)
             return self.selectedOption
         end
@@ -517,7 +613,7 @@ function Ui.SetupIndicatorFrame(btn, indicatorData, healthTexture)
             icon:SetVertexColor(1, 1, 1, 1)
         end
 
-        local spellTexture = indicatorData.Spell and Data.textures[indicatorData.Spell]
+        local spellTexture = indicatorData.Spell and Util.GetIndicatorSpellTexture(indicatorData)
         if spellTexture then
             icon:SetTexture(spellTexture)
         end

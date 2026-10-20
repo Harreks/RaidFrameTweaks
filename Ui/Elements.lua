@@ -23,8 +23,9 @@ Ui.IndicatorControlFactories = {
     SpellSelector = function(spec, controlData, savedSettings)
         local control = Ui.SpellSelectorFramePool:Acquire()
         control.spec = spec
-        if savedSettings and savedSettings[controlData.setting] then
-            control.selectedOption = savedSettings[controlData.setting]
+        if savedSettings then
+            control:SetSelectedOption(savedSettings[controlData.setting])
+            control:SetSpellId(savedSettings.spellId)
         end
         control:GenerateMenu()
         return control
@@ -96,7 +97,8 @@ function Ui.CreateIndicatorOptions(type, spec, savedSettings)
         for _, control in ipairs(self.elements) do
             local settingKey = control.indicatorSetting
             if control.type == 'SpellSelector' then
-                control.selectedOption = data.Spell
+                control:SetSelectedOption(data.Spell)
+                control:SetSpellId(data.spellId)
                 control:GenerateMenu()
             elseif control.type == 'ColorPicker' and data[settingKey] then
                 local c = data[settingKey]

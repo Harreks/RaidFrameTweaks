@@ -12,71 +12,7 @@ Data.spotlightFrames = {}
 
 --This handles a list of the current auras you have applied on each unit, your casts, and some extras for more complex tracking
 Data.state = {
-    casts = {},
-    auras = {},
     enemyCasts = {}
-}
-
---These are the texture ids to show the icons on the designer
-Data.textures = {
-    --Pres
-    Echo = 4622456,
-    Reversion = 4630467,
-    EchoReversion = 4630469,
-    DreamBreath = 4622454,
-    EchoDreamBreath = 7439198,
-    TimeDilation = 4622478,
-    Rewind = 4622474,
-    DreamFlight = 4622455,
-    Lifebind = 4630453,
-    VerdantEmbrace = 4622471,
-    --Aug
-    Prescience = 5199639,
-    ShiftingSands = 5199633,
-    InfernosBlessing = 5199632,
-    EbonMight = 5061347,
-    SensePower = 132160,
-    SymbioticBloom = 4554354,
-    BlisteringScales = 5199621,
-    --Priest
-    PowerWordShield = 135940,
-    Atonement = 458720,
-    PainSuppression = 135936,
-    VoidShield = 7514191,
-    Renew = 135953,
-    EchoOfLight = 237537,
-    GuardianSpirit = 237542,
-    PrayerOfMending = 135944,
-    PowerInfusion = 135939,
-    --Mw
-    RenewingMist = 627487,
-    EnvelopingMist = 775461,
-    SoothingMist = 606550,
-    LifeCocoon = 627485,
-    AspectOfHarmony = 5927638,
-    StrengthOfTheBlackOx = 615340,
-    --rDruid
-    Rejuvenation = 136081,
-    Regrowth = 136085,
-    Lifebloom = 134206,
-    Germination = 1033478,
-    WildGrowth = 236153,
-    IronBark = 572025,
-    --rSham
-    Riptide = 252995,
-    EarthShield = 136089,
-    EarthlivingWeapon = 237578,
-    --hPal
-    BeaconOfFaith = 1030095,
-    EternalFlame = 135433,
-    BeaconOfLight = 236247,
-    BlessingOfProtection = 135964,
-    HolyBulwark = 5927636,
-    SacredWeapon = 5927637,
-    HolyArmaments = 5927637,
-    BlessingOfSacrifice = 135966,
-    BeaconOfVirtue = 1030094,
-    BeaconOfTheSavior = 7514188
 }
 
 --This has all the data for the indicators the addon supports
@@ -600,6 +536,11 @@ Data.auraContainerSettings = {
 }
 
 local LAMB = NS.LibAdvancedMenuBuilder
+if WOW_PROJECT_ID == 18 then
+    Data.gameVersion = 'Forever'
+else
+    Data.gameVersion = 'Retail'
+end
 Data.barTextures = LAMB.barTextures
 Data.registeredFrameStyle = false
 Data.lastModify = 0
