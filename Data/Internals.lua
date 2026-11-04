@@ -20,12 +20,14 @@ Data.indicatorTypes = {
     icon = {
         display = 'Icon',
         sections = {
+            'Spell',
             'Icon',
             'Position',
             'Text'
         },
         controls = {
-            { controlType = 'SpellSelector', setting = 'Spell', section = 'Icon' },
+            { controlType = 'SpellSelector', setting = 'Spell', section = 'Spell' },
+            { controlType = 'Checkbox', setting = 'onlyMyBuffs', text = 'Only My Buffs', section = 'Spell', default = true },
             { controlType = 'Dropdown', dropdownType = 'iconPosition', setting = 'Position', section = 'Position', default = 'CENTER' },
             { controlType = 'Slider', sliderType = 'iconSize', setting = 'iconSize', section = 'Icon', default = 25 },
             { controlType = 'Slider', sliderType = 'textSize', setting = 'textSize', section = 'Text', default = 1 },
@@ -40,12 +42,14 @@ Data.indicatorTypes = {
     square = {
         display = 'Square',
         sections = {
+            'Spell',
             'Icon',
             'Position',
             'Text'
         },
         controls = {
-            { controlType = 'SpellSelector', setting = 'Spell', section = 'Icon' },
+            { controlType = 'SpellSelector', setting = 'Spell', section = 'Spell' },
+            { controlType = 'Checkbox', setting = 'onlyMyBuffs', text = 'Only My Buffs', section = 'Spell', default = true },
             { controlType = 'Dropdown', dropdownType = 'iconPosition', setting = 'Position', section = 'Position', default = 'CENTER' },
             { controlType = 'Slider', sliderType = 'iconSize', setting = 'iconSize', section = 'Icon', default = 25 },
             { controlType = 'Slider', sliderType = 'textSize', setting = 'textSize', section = 'Text', default = 1 },
@@ -61,12 +65,14 @@ Data.indicatorTypes = {
     bar = {
         display = 'Bar',
         sections = {
+            'Spell',
             'Display',
             'Size',
             'Position'
         },
         controls = {
-            { controlType = 'SpellSelector', setting = 'Spell', section = 'Display' },
+            { controlType = 'SpellSelector', setting = 'Spell', section = 'Spell' },
+            { controlType = 'Checkbox', setting = 'onlyMyBuffs', text = 'Only My Buffs', section = 'Spell', default = true },
             { controlType = 'ColorPicker', setting = 'Color', section = 'Display', default = { r = 0, g = 1, b = 0, a = 1 } },
             { controlType = 'ColorPicker', setting = 'BackgroundColor', section = 'Display', default = { r = 0, g = 0, b = 0, a = 1 } },
             { controlType = 'Dropdown', dropdownType = 'barPosition', setting = 'Position', section = 'Position', default = 'TOPRIGHT' },
@@ -79,10 +85,12 @@ Data.indicatorTypes = {
     border = {
         display = 'Border',
         sections = {
+            'Spell',
             'Display'
         },
         controls = {
-            { controlType = 'SpellSelector', setting = 'Spell', section = 'Display' },
+            { controlType = 'SpellSelector', setting = 'Spell', section = 'Spell' },
+            { controlType = 'Checkbox', setting = 'onlyMyBuffs', text = 'Only My Buffs', section = 'Spell', default = true },
             { controlType = 'ColorPicker', setting = 'Color', section = 'Display', default = { r = 0, g = 1, b = 0, a = 1 } },
             { controlType = 'Slider', sliderType = 'borderWidth', setting = 'borderWidth', section = 'Display', default = 3 }
         }
@@ -90,10 +98,12 @@ Data.indicatorTypes = {
     healthColor = {
         display = 'Health Bar Color',
         sections = {
+            'Spell',
             'Display'
         },
         controls = {
-            { controlType = 'SpellSelector', setting = 'Spell', section = 'Display' },
+            { controlType = 'SpellSelector', setting = 'Spell', section = 'Spell' },
+            { controlType = 'Checkbox', setting = 'onlyMyBuffs', text = 'Only My Buffs', section = 'Spell', default = true },
             { controlType = 'ColorPicker', setting = 'Color', section = 'Display', default = { r = 0, g = 1, b = 0, a = 1 } }
         }
     }

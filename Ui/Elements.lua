@@ -57,9 +57,9 @@ Ui.IndicatorControlFactories = {
         local control = Ui.CheckboxPool:Acquire()
         control.setting = controlData.setting
         control.Text:SetText(controlData.text)
-        if savedSettings and savedSettings[controlData.setting] ~= nil then
-            control:SetChecked(savedSettings[controlData.setting])
-        end
+        local checked = savedSettings and savedSettings[controlData.setting]
+        if checked == nil then checked = controlData.default end
+        control:SetChecked(checked)
         return control
     end
 }
@@ -79,6 +79,7 @@ function Ui.CreateIndicatorOptions(type, spec, savedSettings)
 
             if control then
                 control.indicatorSetting = controlData.setting
+                control.default = controlData.default
                 control.section = controlData.section
                 table.insert(containerFrame.elements, control)
             end
@@ -108,8 +109,12 @@ function Ui.CreateIndicatorOptions(type, spec, savedSettings)
                 control:GenerateMenu()
             elseif control.type == 'Slider' and data[settingKey] ~= nil then
                 control:SetValue(data[settingKey])
-            elseif control.type == 'Checkbox' and data[settingKey] ~= nil then
-                control:SetChecked(data[settingKey])
+            elseif control.type == 'Checkbox' then
+                local checked = data[settingKey]
+                if checked == nil then
+                    checked = control.default
+                end
+                control:SetChecked(checked)
             end
         end
         self.isLoading = false

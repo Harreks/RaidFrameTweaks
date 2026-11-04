@@ -41,7 +41,8 @@ function Core.RegisterEngine(unitFrame, unitId)
                 end
 
                 if next(spellIds) then
-                    container:AddAuraSlot("slot_" .. i, "PLAYER|HELPFUL", {
+                    local filter = indicator.onlyMyBuffs == false and "HELPFUL" or "PLAYER|HELPFUL"
+                    container:AddAuraSlot("slot_" .. i, filter, {
                         candidateFilters = {
                             includeSpellIDs = spellIds
                         },
